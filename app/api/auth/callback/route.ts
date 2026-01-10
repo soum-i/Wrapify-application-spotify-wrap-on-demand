@@ -29,12 +29,16 @@ export async function GET(req: Request) {
 
   const tokenData = await tokenRes.json();
 
-  const response = NextResponse.redirect("http://127.0.0.1:3000/dashboard");
+  const response = NextResponse.redirect(
+    new URL("/dashboard", req.url)
+  );
+
+
 
   response.cookies.set("spotify_token", tokenData.access_token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: false, // dev only
+    secure: process.env.NODE_ENV === "production", // dev only
     path: "/",
   });
 
