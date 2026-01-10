@@ -1,5 +1,7 @@
 import { cookies } from "next/headers";
 import TopTrackCard from "./TopTrackCard";
+import { redirect } from "next/navigation";
+
 
 async function getTopTrack() {
     const cookieStore = await cookies();
@@ -20,6 +22,10 @@ async function getTopTrack() {
 
 export default async function Dashboard() {
     const topTrack = await getTopTrack();
+    if (!topTrack) {
+        redirect("/");
+    }
+
 
     return (
         <main
