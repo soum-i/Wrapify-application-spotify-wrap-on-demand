@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import TopTrackCard from "./TopTrackCard";
 import { redirect } from "next/navigation";
 
@@ -7,7 +7,12 @@ async function getTopTrack() {
     const cookieStore = await cookies();
     const cookieHeader = cookieStore.toString();
 
-    const res = await fetch("/api/me/top-tracks", {
+    const headersList = await headers();
+    const host = headersList.get("host");
+
+    const protocol = process.env.NODE_ENV === "production" ? "https" : "http";
+
+    const res = await fetch(`${protocol}://${host}/api/me/top-tracks`, {
         headers: {
             Cookie: cookieHeader,
         },
