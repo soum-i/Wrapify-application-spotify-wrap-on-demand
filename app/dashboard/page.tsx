@@ -7,7 +7,7 @@ async function getTopTrack() {
     const cookieStore = await cookies();
     const cookieHeader = cookieStore.toString();
 
-    const res = await fetch("http://127.0.0.1:3000/api/me/top-tracks", {
+    const res = await fetch("/api/me/top-tracks", {
         headers: {
             Cookie: cookieHeader,
         },
